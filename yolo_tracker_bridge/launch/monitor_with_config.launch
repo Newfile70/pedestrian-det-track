@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+  YOLO Tracker Bridge Monitor Launch File (With Config File)
+  
+  This launch file starts the monitoring node using parameters from a YAML config file.
+  This approach is useful when you have many parameters or want to maintain
+  different configuration profiles.
+  
+  Usage:
+    roslaunch yolo_tracker_bridge monitor_with_config.launch
+    
+  With custom config file:
+    roslaunch yolo_tracker_bridge monitor_with_config.launch \
+        config_file:=/path/to/custom_monitor_params.yaml
+-->
+
+<launch>
+  <!-- Arguments -->
+  <arg name="config_file" 
+       default="$(find yolo_tracker_bridge)/config/monitor_params.yaml" 
+       doc="Path to the monitor configuration YAML file" />
+  
+  <arg name="node_name" 
+       default="yolo_tracker_monitor" 
+       doc="Name of the monitor node" />
+  
+  <!-- Monitor Node -->
+  <node 
+    name="$(arg node_name)" 
+    pkg="yolo_tracker_bridge" 
+    type="monitor.py" 
+    output="screen"
+    required="false">
+    
+    <!-- Load parameters from YAML file -->
+    <rosparam command="load" file="$(arg config_file)" />
+    
+  </node>
+
+</launch>
+

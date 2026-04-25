@@ -1,0 +1,67 @@
+<!-- 
+  YOLO Tracker Bridge Launch File for Person Tracking
+  
+  This launch file starts the bridge node that connects YOLO 3D person detection results
+  with the extended Multitarget-tracker system for optimized 2D person tracking.
+  
+  Note: Person filtering is handled by mask2point_node, so this bridge only processes person data.
+-->
+
+<launch>
+  <!-- Basic Bridge Parameters -->
+  <arg name="confidence_threshold" default="0.5" />
+  <arg name="tracked_objects_topic" default="/tracked_objects_3d" />
+  <arg name="output_topic" default="/tracker/detections" />
+  <arg name="visualization_topic" default="/tracker/visualization_markers" />
+  <arg name="target_frame" default="base_link" />
+  
+  <!-- Tracker Configuration Parameters -->
+  <arg name="tracker_dt" default="0.2" />
+  <arg name="tracker_dist_threshold" default="0.8" />
+  <arg name="tracker_accel_noise_mag" default="0.2" />
+  <arg name="tracker_max_skipped_frames" default="20" />
+  <arg name="tracker_max_trace_length" default="50" />
+  <arg name="tracker_use_acceleration" default="false" />
+  
+  <!-- Load parameters from config file -->
+  <rosparam file="$(find yolo_tracker_bridge)/config/bridge_params.yaml" command="load" ns="yolo_tracker_bridge" />
+  
+  <!-- Main Bridge Node -->
+  <node name="yolo_tracker_bridge" pkg="yolo_tracker_bridge" type="bridge_node" output="screen">
+    <!-- Basic parameters -->
+    <param name="confidence_threshold" value="$(arg confidence_threshold)" />
+    <param name="tracked_objects_topic" value="$(arg tracked_objects_topic)" />
+    <param name="output_topic" value="$(arg output_topic)" />
+    <param name="visualization_topic" value="$(arg visualization_topic)" />
+    <param name="target_frame" value="$(arg target_frame)" />
+    <!-- Note: Object class filtering is handled by mask2point_node (person only) -->
+    
+    <!-- Tracker configuration -->
+    <param name="tracker_dt" value="$(arg tracker_dt)" />
+    <param name="tracker_dist_threshold" value="$(arg tracker_dist_threshold)" />
+    <param name="tracker_accel_noise_mag" value="$(arg tracker_accel_noise_mag)" />
+    <param name="tracker_max_skipped_frames" value="$(arg tracker_max_skipped_frames)" />
+    <param name="tracker_max_trace_length" value="$(arg tracker_max_trace_length)" />
+    <param name="tracker_use_acceleration" value="$(arg tracker_use_acceleration)" />
+    
+    <!-- Logging configuration -->
+    <param name="rosconsole_config_file" value="$(find yolo_tracker_bridge)/config/logger.conf" />
+  </node>
+  
+  <!-- Optional: Include YOLO launch file -->
+  <!-- 
+  <include file="$(find yolo_bringup)/launch/yolo.launch">
+    <arg name="model" value="yolov8s" />
+    <arg name="device" value="cuda:0" />
+  </include>
+  -->
+  
+  <!-- Optional: Include tracker launch file -->
+  <!-- 
+  <include file="$(find tracker_package)/launch/tracker.launch">
+  </include>
+  -->
+  
+</launch>
+
+

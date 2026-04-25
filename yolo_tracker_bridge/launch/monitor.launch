@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+  YOLO Tracker Bridge Monitor Launch File
+  
+  This launch file starts the monitoring node for yolo_tracker_bridge.
+  It subscribes to the tracker's output topics and displays real-time
+  status information in a dashboard format.
+  
+  Usage:
+    roslaunch yolo_tracker_bridge monitor.launch
+    
+  Optional arguments:
+    detections_topic: Topic name for tracked agents (default: /tracker/detections)
+    diagnostics_topic: Topic name for diagnostics (default: /diagnostics)
+    error_log_topic: Topic name for error logs (default: /tracker/error_log)
+    update_rate: Dashboard update frequency in Hz (default: 5.0)
+    max_error_logs: Maximum number of error logs to display (default: 5)
+-->
+
+<launch>
+  <!-- Arguments -->
+  <arg name="detections_topic" default="/tracker/detections" />
+  <arg name="diagnostics_topic" default="/diagnostics" />
+  <arg name="error_log_topic" default="/tracker/error_log" />
+  <arg name="update_rate" default="5.0" />
+  <arg name="max_error_logs" default="5" />
+  
+  <!-- Monitor Node -->
+  <node 
+    name="yolo_tracker_monitor" 
+    pkg="yolo_tracker_bridge" 
+    type="monitor.py" 
+    output="screen"
+    required="false">
+    
+    <!-- Topic Configuration -->
+    <param name="detections_topic" value="$(arg detections_topic)" />
+    <param name="diagnostics_topic" value="$(arg diagnostics_topic)" />
+    <param name="error_log_topic" value="$(arg error_log_topic)" />
+    
+    <!-- Display Configuration -->
+    <param name="update_rate" value="$(arg update_rate)" />
+    <param name="max_error_logs" value="$(arg max_error_logs)" />
+  </node>
+
+</launch>
+

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.swp
+.DS_Store
+
+build/
+devel/
+install/
+log/
+.catkin_tools/
+
+*.bag
+*.db3
+*.pt
+*.onnx
+*.engine

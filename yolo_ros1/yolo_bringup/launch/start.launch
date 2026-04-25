@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Include TF RGBD to Base Broadcaster -->
+  <!--<include file="$(find tf_rgbd2base)/launch/tf_rgbd2base_broadcaster.launch" />-->
+
+  <!-- Launch RViz with configuration file -->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find yolo_bringup)/launch/rviz1.rviz" output="screen" />
+
+  <!-- Launch arguments -->
+  <arg name="model" default="yolov8m-seg.pt" doc="YOLOv8 model name or path" />
+  <arg name="device" default="cuda:0" doc="Device to use (GPU/CPU)" />
+  <arg name="threshold" default="0.5" doc="Detection threshold" />
+  <arg name="input_image_topic" default="/rgb/image_raw" doc="Input image topic" />
+  <arg name="use_tracking" default="true" doc="Enable tracking" />
+  <arg name="use_3d" default="false" doc="Enable 3D detection" />
+  <arg name="use_debug" default="true" doc="Enable debug visualization" />
+
+  <!-- Include main YOLO launch file with YOLOv8 specific parameters -->
+  <include file="$(find yolo_bringup)/launch/yolo.launch">
+    <arg name="model_type" value="YOLO" />
+    <arg name="model" value="$(arg model)" />
+    <arg name="device" value="$(arg device)" />
+    <arg name="threshold" value="$(arg threshold)" />
+    <arg name="input_image_topic" value="$(arg input_image_topic)" />
+    <arg name="use_tracking" value="$(arg use_tracking)" />
+    <arg name="use_3d" value="$(arg use_3d)" />
+    <arg name="use_debug" value="$(arg use_debug)" />
+  </include>
+
+  <!-- Additional YOLO ROS nodes -->
+  <!-- Node 1: mask2point_node.py -->
+  <node pkg="yolo_ros" type="mask2point_node.py" name="mask2point_node" output="screen" />
+  
+  <!-- Node 2: visualize_object.py -->
+  <node pkg="yolo_ros" type="visualize_object.py" name="visualize_object_node" output="screen" />
+
+</launch> 

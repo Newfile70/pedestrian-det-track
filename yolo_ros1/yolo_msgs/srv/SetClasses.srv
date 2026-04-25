@@ -1,0 +1,6 @@
+# Request
+string[] classes
+---
+# Response
+bool success
+string message

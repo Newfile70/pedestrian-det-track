@@ -1,0 +1,89 @@
+# YOLO Tracker Bridge Configuration for Person Tracking
+
+# Detection filtering parameters
+confidence_threshold: 0.5        # Minimum confidence threshold for detections
+# Note: Class filtering is handled by mask2point_node (only processes "person")
+
+# Topic configuration
+tracked_objects_topic: "/tracked_objects_3d"      # Input topic with 3D tracked objects
+output_topic: "/tracker/detections"               # Output topic for tracking results
+visualization_topic: "/tracker/visualization_markers"  # Visualization markers for RViz
+target_frame: "base_link"                         # Target coordinate frame for tracking
+
+# Person Tracking Configuration
+# These parameters are optimized for human movement patterns
+
+tracker_dt: 0.2                  # Time step for Kalman filter (seconds)
+                                 # Should match your detection frequency: 1/FPS
+                                 # Examples: 0.1 for 10FPS, 0.033 for 30FPS
+
+tracker_dist_threshold: 0.8      # Distance threshold for data association [0.0-1.0]
+                                 # Higher values = more permissive association
+                                 # Lower values = stricter association
+                                 # Recommended: 0.7-0.9 for person tracking
+
+tracker_accel_noise_mag: 0.1     # Process noise magnitude for acceleration
+                                 # Lower values = smoother but less responsive
+                                 # Higher values = more responsive but noisier
+                                 # Recommended: 0.1-0.3 for walking persons
+
+tracker_max_skipped_frames: 10   # Maximum frames to keep lost tracks
+                                 # Should be: desired_timeout_seconds / tracker_dt
+                                 # Examples: 10 frames = 1s at 10FPS
+
+tracker_max_trace_length: 50     # Maximum trajectory history length
+                                 # Should be: desired_history_seconds / tracker_dt
+                                 # Examples: 50 frames = 5s history at 10FPS
+
+tracker_use_acceleration: false  # Enable acceleration model
+                                 # false = Constant velocity (recommended for walking persons)
+                                 # true = Constant acceleration (for running/complex motion)
+
+# Performance and Processing Parameters
+max_detections_per_frame: 50     # Maximum detections to process per frame
+                                 # Limits computational load for real-time performance
+
+# RViz Visualization Configuration
+visualization:
+  marker_lifetime: 1.0           # Marker lifetime in seconds
+  show_velocities: true          # Show velocity arrows
+  show_track_ids: true           # Show track ID text
+  show_object_classes: true      # Show object classification
+  velocity_scale: 0.5            # Scale factor for velocity arrows
+
+# Coordinate System Configuration
+coordinate_system:
+  # Ground plane projection configuration
+  use_ground_projection: true    # Project 3D points to 2D ground plane
+  ground_z: 0.0                  # Z coordinate of ground plane
+  
+  # Coordinate limits (for filtering unrealistic detections)
+  max_distance: 50.0             # Maximum tracking distance (meters)
+  min_distance: 0.5              # Minimum tracking distance (meters)
+
+# Performance Monitoring
+performance:
+  enable_timing_logs: true       # Enable processing time logging
+  log_frequency: 100             # Log every N frames
+  enable_statistics: true        # Collect tracking statistics
+
+# Error Reporting and Diagnostics Configuration
+# Comprehensive error tracking and diagnostic system
+diagnostics:
+  enable_diagnostics: true                  # Enable diagnostic publishing
+  diagnostics_publish_rate: 1.0             # Diagnostics publishing rate (Hz)
+  
+  # Performance thresholds for warnings
+  performance_time_threshold_ms: 100.0      # Warning if processing time exceeds this (ms)
+  performance_fps_threshold: 5.0            # Warning if FPS falls below this
+  
+  # Diagnostic topics
+  # - /diagnostics: ROS standard diagnostic messages (diagnostic_msgs/DiagnosticArray)
+  # - /tracker/error_log: Detailed error log messages (std_msgs/String)
+
+# Advanced Tracker Settings
+# (Only modify if you understand the tracker internals)
+advanced_tracker_settings:
+  min_area_radius: 0.5           # Minimum area radius for point regions
+  max_area_radius: 10.0          # Maximum area radius for point regions
+

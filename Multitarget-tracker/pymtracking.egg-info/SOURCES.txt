@@ -1,0 +1,8 @@
+LICENSE
+README.md
+setup.py
+pymtracking.egg-info/PKG-INFO
+pymtracking.egg-info/SOURCES.txt
+pymtracking.egg-info/dependency_links.txt
+pymtracking.egg-info/not-zip-safe
+pymtracking.egg-info/top_level.txt

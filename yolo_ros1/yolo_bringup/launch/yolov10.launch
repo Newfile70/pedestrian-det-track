@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Launch arguments -->
+  <arg name="model" default="yolov10m.pt" doc="YOLOv10 model name or path" />
+  <arg name="device" default="cuda:0" doc="Device to use (GPU/CPU)" />
+  <arg name="threshold" default="0.5" doc="Detection threshold" />
+  <arg name="input_image_topic" default="/camera/rgb/image_raw" doc="Input image topic" />
+  <arg name="use_tracking" default="true" doc="Enable tracking" />
+  <arg name="use_3d" default="false" doc="Enable 3D detection" />
+  <arg name="use_debug" default="true" doc="Enable debug visualization" />
+
+  <!-- Include main YOLO launch file with YOLOv10 specific parameters -->
+  <include file="$(find yolo_bringup)/launch/yolo.launch">
+    <arg name="model_type" value="YOLO" />
+    <arg name="model" value="$(arg model)" />
+    <arg name="device" value="$(arg device)" />
+    <arg name="threshold" value="$(arg threshold)" />
+    <arg name="input_image_topic" value="$(arg input_image_topic)" />
+    <arg name="use_tracking" value="$(arg use_tracking)" />
+    <arg name="use_3d" value="$(arg use_3d)" />
+    <arg name="use_debug" value="$(arg use_debug)" />
+  </include>
+
+</launch> 

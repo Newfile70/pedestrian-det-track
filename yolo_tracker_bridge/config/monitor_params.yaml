@@ -1,0 +1,121 @@
+# YOLO Tracker Bridge Monitor Configuration
+#
+# This file contains configuration parameters for the monitor node.
+# You can customize these values to match your specific setup and requirements.
+
+# =============================================================================
+# Topic Configuration
+# =============================================================================
+
+# Topic name for tracked agents output
+# Default: /tracker/detections
+# Type: string
+# Description: The topic where yolo_tracker_bridge publishes TrackedAgentArray messages
+detections_topic: /tracker/detections
+
+# Topic name for diagnostics output
+# Default: /diagnostics
+# Type: string
+# Description: The standard ROS diagnostics topic for health and performance data
+diagnostics_topic: /diagnostics
+
+# Topic name for error log output
+# Default: /tracker/error_log
+# Type: string
+# Description: The topic where yolo_tracker_bridge publishes error log messages
+error_log_topic: /tracker/error_log
+
+
+# =============================================================================
+# Display Configuration
+# =============================================================================
+
+# Dashboard update rate (Hz)
+# Default: 5.0
+# Range: 0.5 - 30.0
+# Type: double
+# Description: How frequently to refresh the terminal dashboard display
+#   - Lower values (1-2 Hz): Reduce CPU usage, suitable for long-term monitoring
+#   - Medium values (5-10 Hz): Good balance for general use
+#   - Higher values (15-30 Hz): Very responsive, good for debugging
+update_rate: 5.0
+
+# Maximum number of error logs to display
+# Default: 5
+# Range: 1 - 50
+# Type: int
+# Description: How many recent error log entries to show in the dashboard
+#   - Smaller values: Cleaner display
+#   - Larger values: More historical context
+max_error_logs: 5
+
+
+# =============================================================================
+# Advanced Configuration (Optional)
+# =============================================================================
+
+# Maximum number of agents to display in the table
+# Default: 10 (hardcoded in script)
+# Type: int
+# Description: Limit the number of tracked agents shown to avoid screen overflow
+# Note: To customize this, modify the display_agents slice in monitor.py
+# max_display_agents: 10
+
+# Enable colored output
+# Default: true (hardcoded in script)
+# Type: bool
+# Description: Use ANSI color codes for status display
+# Note: Set to false if your terminal doesn't support colors
+# enable_colors: true
+
+
+# =============================================================================
+# Usage Examples
+# =============================================================================
+
+# Example 1: Monitor with custom topic namespace
+# detections_topic: /robot1/tracker/detections
+# diagnostics_topic: /robot1/diagnostics
+# error_log_topic: /robot1/tracker/error_log
+
+# Example 2: High-frequency monitoring for debugging
+# update_rate: 20.0
+# max_error_logs: 20
+
+# Example 3: Low-overhead monitoring for production
+# update_rate: 1.0
+# max_error_logs: 3
+
+# Example 4: Multiple tracker instances
+# For tracker1:
+#   detections_topic: /tracker1/detections
+#   error_log_topic: /tracker1/error_log
+# For tracker2:
+#   detections_topic: /tracker2/detections
+#   error_log_topic: /tracker2/error_log
+
+
+# =============================================================================
+# Notes
+# =============================================================================
+
+# 1. Topic Names:
+#    - Must match the topics published by yolo_tracker_bridge
+#    - Use 'rostopic list' to verify available topics
+#    - Can be remapped at launch time
+
+# 2. Performance Considerations:
+#    - Higher update_rate increases CPU usage
+#    - Terminal size affects display performance
+#    - Too many error logs can make display cluttered
+
+# 3. Terminal Requirements:
+#    - Minimum width: 90 characters
+#    - Recommended height: 40+ lines
+#    - ANSI color support recommended
+
+# 4. Network Monitoring:
+#    - Configure ROS_MASTER_URI for remote monitoring
+#    - Ensure network bandwidth is sufficient
+#    - Consider latency when setting update_rate
+
